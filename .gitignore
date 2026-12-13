@@ -47,3 +47,5 @@ build
 
 *.luarc.json
 *.xmake
+
+*compile_commands.json
