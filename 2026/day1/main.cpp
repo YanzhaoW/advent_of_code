@@ -1,5 +1,6 @@
 import std;
 
-void main() -> int
+auto main() -> int
 {
+    std::println("hello world");
 }

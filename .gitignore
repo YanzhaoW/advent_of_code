@@ -46,3 +46,4 @@ build
 *.drawio.bkp
 
 *.luarc.json
+*.xmake

@@ -1,3 +1,4 @@
-add_rules("mode.release", "mode.debug")
+add_rules("mode.releasedbg")
+add_rules("plugin.compile_commands.autoupdate", { outputdir = "build", })
 
 includes "day1"
