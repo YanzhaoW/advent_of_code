@@ -8,7 +8,7 @@ export namespace day1
     class App : public common::App
     {
       public:
-        auto run() -> int
+        void run()
         {
             while (read_oneline())
             {
@@ -21,16 +21,22 @@ export namespace day1
                                   std::ranges::to<std::vector<std::pair<std::string, int>>>();
             std::ranges::sort(counter_vector,
                               [](const auto& left, const auto& right) -> bool { return left.second > right.second; });
-            return std::ranges::fold_left(counter_vector | std::views::take(3),
-                                          1,
-                                          [](int init, const auto& element) -> int
-                                          {
-                                              const auto& str = element.first;
-                                              auto result = int{};
-                                              std::from_chars(str.data(), str.data() + str.size(), result);
 
-                                              return result * init;
-                                          });
+            const auto multiply = [](int init, const auto& element) -> int
+            {
+                const auto& str = element.first;
+                auto result = int{};
+                std::from_chars(str.data(), str.data() + str.size(), result);
+
+                return result * init;
+            };
+
+            const auto part1 = std::ranges::fold_left(counter_vector | std::views::take(3), 1, multiply);
+            std::println("part1 answer: {}", part1);
+
+            const auto part2 =
+                std::ranges::fold_left(counter_vector | std::views::reverse | std::views::take(3), 1, multiply);
+            std::println("part2 answer: {}", part2);
         }
 
       private:

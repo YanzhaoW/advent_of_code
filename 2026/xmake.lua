@@ -6,7 +6,7 @@ add_cxxflags "-fmodules"
 set_policy("build.c++.modules", true)
 set_languages "c++26"
 add_cxxflags "-fno-exceptions"
-
+add_defines [[INPUT_DATA_PATH="$(projectdir)/data"]]
 
 includes "common"
 includes "day1"
