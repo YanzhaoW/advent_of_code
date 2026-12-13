@@ -1,4 +1,4 @@
-export module day2_app;
+export module day2;
 
 import std;
 
@@ -16,6 +16,7 @@ export namespace day2
     class App : public common::App
     {
       public:
+        App() = default;
         void run()
         {
             read_oneline();
@@ -27,9 +28,6 @@ export namespace day2
         }
 
       private:
-        friend common::App;
-        App() = default;
-
         std::vector<std::uint8_t> program_;
 
         void parse_programs(const std::string& str)

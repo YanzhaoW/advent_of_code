@@ -1,8 +1,7 @@
-includes "src"
-
 target "day2"
 do
-    add_files "main.cpp"
-    set_basename "day2"
-    add_deps "day2_lib"
+    set_kind "moduleonly"
+    add_files "*.cppm"
+    add_deps("common")
 end
+

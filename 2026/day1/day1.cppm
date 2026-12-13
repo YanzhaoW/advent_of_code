@@ -1,4 +1,4 @@
-export module day1_app;
+export module day1;
 
 import std;
 export import common_app;
@@ -8,6 +8,7 @@ export namespace day1
     class App : public common::App
     {
       public:
+        App() = default;
         void run()
         {
             while (read_oneline())
@@ -40,9 +41,6 @@ export namespace day1
         }
 
       private:
-        friend common::App;
-        App() = default;
-
         std::flat_map<std::string, int> number_counter_map_;
     };
 } // namespace day1
