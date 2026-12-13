@@ -1,8 +1,3 @@
-add_cxxflags "-fmodules"
-set_policy("build.c++.modules", true)
-set_languages "c++26"
-add_cxxflags "-fno-exceptions"
-
 includes "src"
 
 target "day1"
