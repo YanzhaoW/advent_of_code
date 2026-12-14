@@ -4,15 +4,16 @@
 import std;
 import day1;
 import day2;
+import day3;
 
 enum class Day : std::int8_t
 {
     day1,
     day2,
-    // day3,
+    day3,
 };
 
-using DayApp = std::variant<day1::App, day2::App>;
+using DayApp = std::variant<day1::App, day2::App, day3::App>;
 
 namespace
 {
@@ -30,14 +31,17 @@ namespace
             using enum Day;
             case day1:
             {
-                std::println("Running day1 puzzle");
                 app = day1::App{};
                 break;
             }
             case day2:
             {
-                std::println("Running day2 puzzle");
                 app = day2::App{};
+                break;
+            }
+            case day3:
+            {
+                app = day3::App{};
                 break;
             }
         }
@@ -50,7 +54,7 @@ namespace
 
 } // namespace
 
-auto main(int argc, char** argv) -> int
+auto main(int argc, char* const* argv) -> int
 {
     auto args = cxxopts::Options{ "AdventOfCode", "Solutions to the advent of code." };
 
