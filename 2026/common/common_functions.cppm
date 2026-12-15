@@ -14,4 +14,17 @@ export namespace common
         std::ranges::sort(vector, opt);
         return vector;
     }
+
+    auto trim_trailing(std::string_view line_str, char trailing_char) -> std::string_view
+    {
+        const auto r_pos = std::ranges::find_if(
+            line_str | std::views::reverse, [trailing_char](auto letter) -> bool { return letter != trailing_char; });
+        if (r_pos == line_str.rend())
+        {
+            return {};
+        }
+        return line_str.subview(0, line_str.rend() - r_pos);
+    };
+
+    const auto EqualTo = [](auto& left, const auto& right) -> bool { return left == right; };
 } // namespace common
