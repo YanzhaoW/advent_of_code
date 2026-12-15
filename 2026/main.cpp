@@ -5,15 +5,17 @@ import std;
 import day1;
 import day2;
 import day3;
+import day4;
 
 enum class Day : std::int8_t
 {
     day1,
     day2,
     day3,
+    day4,
 };
 
-using DayApp = std::variant<day1::App, day2::App, day3::App>;
+using DayApp = std::variant<day1::App, day2::App, day3::App, day4::App>;
 
 namespace
 {
@@ -42,6 +44,11 @@ namespace
             case day3:
             {
                 app = day3::App{};
+                break;
+            }
+            case day4:
+            {
+                app = day4::App{};
                 break;
             }
         }
