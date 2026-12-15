@@ -1,14 +1,14 @@
-export module day3;
+export module aoc2026:day3;
 
 import std;
-import common_app;
+import common;
 
-export namespace day3
+export namespace aoc2026
 {
-    class App : public common::App
+    class Day3 : public common::App
     {
       public:
-        App() = default;
+        Day3() = default;
 
         void run()
         {
@@ -129,4 +129,4 @@ export namespace day3
             return count;
         }
     };
-}; // namespace day3
+}; // namespace aoc

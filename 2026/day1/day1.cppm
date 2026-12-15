@@ -1,14 +1,14 @@
-export module day1;
+export module aoc2026:day1;
 
 import std;
-export import common_app;
+export import common;
 
-export namespace day1
+export namespace aoc2026
 {
-    class App : public common::App
+    class Day1 : public common::App
     {
       public:
-        App() = default;
+        Day1() = default;
         void run()
         {
             while (read_oneline())

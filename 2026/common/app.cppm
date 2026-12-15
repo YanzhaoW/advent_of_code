@@ -1,4 +1,4 @@
-export module common_app;
+export module common:app;
 
 import std;
 
@@ -23,7 +23,7 @@ export namespace common
             std::getline(input_file_, line_buffer_);
             if (not input_file_)
             {
-                std::println("reached the end of the line");
+                std::println("reached the end of the file");
                 return false;
             }
             return true;

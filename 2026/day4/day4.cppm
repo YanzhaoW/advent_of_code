@@ -1,46 +1,42 @@
-module;
+export module aoc2026:day4;
 
-#include <magic_enum/magic_enum.hpp>
-
-export module day4;
-
-import common_app;
-import common_functions;
+import common;
 import std;
 
-export namespace day4
+class Color
 {
-    class Color
+  public:
+    Color() = default;
+    explicit Color(char value)
+        : value_{ value }
+    {
+    }
+
+    auto operator==(Color other) -> bool
+    {
+        if (other.value_ == '?')
+        {
+            return true;
+        }
+        if (value_ == '?')
+        {
+            value_ = other.value_;
+            return true;
+        }
+        return value_ == other.value_;
+    }
+
+  private:
+    char value_ = '?';
+};
+
+export namespace aoc2026
+{
+
+    class Day4 : public common::App
     {
       public:
-        Color() = default;
-        explicit Color(char value)
-            : value_{ value }
-        {
-        }
-
-        auto operator==(Color other) -> bool
-        {
-            if (other.value_ == '?')
-            {
-                return true;
-            }
-            if (value_ == '?')
-            {
-                value_ = other.value_;
-                return true;
-            }
-            return value_ == other.value_;
-        }
-
-      private:
-        char value_ = '?';
-    };
-
-    class App : public common::App
-    {
-      public:
-        App() = default;
+        Day4() = default;
 
         void run()
         {
@@ -104,4 +100,4 @@ export namespace day4
         }
     };
 
-} // namespace day4
+} // namespace aoc2026

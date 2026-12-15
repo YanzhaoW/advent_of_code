@@ -1,22 +1,20 @@
-export module day2;
+export module aoc2026:day2;
 
 import std;
 
-import common_functions;
-
-export import common_app;
+import common;
 
 const auto color_to_int_map = std::flat_map<char, std::uint8_t>{
     { 'r', 0 }, { 'o', 1 }, { 'y', 2 }, { 'g', 3 }, { 'b', 4 }, { 'v', 5 },
 };
 const auto modulus = static_cast<std::uint8_t>(color_to_int_map.size());
 
-export namespace day2
+export namespace aoc2026
 {
-    class App : public common::App
+    class Day2 : public common::App
     {
       public:
-        App() = default;
+        Day2() = default;
         void run()
         {
             read_oneline();
@@ -71,4 +69,4 @@ export namespace day2
         }
     };
 
-} // namespace day2
+} // namespace aoc

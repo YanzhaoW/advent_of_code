@@ -1,4 +1,4 @@
-export module common_functions;
+export module common:functions;
 
 import std;
 
@@ -27,4 +27,13 @@ export namespace common
     };
 
     const auto EqualTo = [](auto& left, const auto& right) -> bool { return left == right; };
+
+    auto ToUpperFirstChar(std::string_view str) -> std::string
+    {
+        return std::views::zip_transform([](auto index, auto letter) -> char
+                                         { return (index == 0) ? std::toupper(letter) : letter; },
+                                         std::views::iota(0UZ),
+                                         str) |
+               std::ranges::to<std::string>();
+    }
 } // namespace common

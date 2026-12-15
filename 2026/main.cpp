@@ -2,55 +2,52 @@
 #include <magic_enum/magic_enum.hpp>
 
 import std;
-import day1;
-import day2;
-import day3;
-import day4;
+import aoc2026;
 
-enum class Day : std::int8_t
+constexpr auto days_str = std::string_view{ DAYS_STR };
+
+consteval auto get_day_classes()
 {
-    day1,
-    day2,
-    day3,
-    day4,
-};
+    const auto all_classes = std::meta::members_of(^^aoc2026, std::meta::access_context::current());
 
-using DayApp = std::variant<day1::App, day2::App, day3::App, day4::App>;
+    auto day_classes = std::vector<std::meta::info>();
+
+    for (const auto& day_class : all_classes)
+    {
+        auto class_name = identifier_of(day_class);
+        if (class_name.starts_with("Day"))
+        {
+            day_classes.push_back(day_class);
+        }
+    }
+    return std::define_static_array(day_classes);
+}
+
+constexpr auto day_classes = get_day_classes();
+
+using DayApp2 = [:std::meta::substitute(^^std::variant, day_classes):];
 
 namespace
 {
-    auto select_day(std::string_view day_str) -> std::expected<DayApp, std::string>
+    auto select_day2(std::string_view day_str) -> std::expected<DayApp2, std::string>
     {
-        const auto enum_obj_res = magic_enum::enum_cast<Day>(day_str);
-        if (not enum_obj_res)
-        {
-            return std::unexpected{ std::format("Cannot cast to Day enum with the string {:?}", day_str) };
-        }
+
+        auto chosen_class_name = common::ToUpperFirstChar(day_str);
         const auto data_file = std::filesystem::path{ INPUT_DATA_PATH } / std::format("{}.txt", day_str);
-        auto app = DayApp{};
-        switch (enum_obj_res.value())
+        auto app = DayApp2{};
+        auto is_name_found = false;
+        template for (constexpr auto class_info : day_classes)
         {
-            using enum Day;
-            case day1:
+            if (chosen_class_name == std::meta::identifier_of(class_info))
             {
-                app = day1::App{};
+                app = typename[:class_info:]{};
+                is_name_found = true;
                 break;
             }
-            case day2:
-            {
-                app = day2::App{};
-                break;
-            }
-            case day3:
-            {
-                app = day3::App{};
-                break;
-            }
-            case day4:
-            {
-                app = day4::App{};
-                break;
-            }
+        }
+        if (not is_name_found)
+        {
+            return std::unexpected{ std::format("No class with name {} found!", day_str) };
         }
         if (not app.visit([&data_file](auto& app) -> bool { return app.init(data_file.string()); }))
         {
@@ -85,7 +82,7 @@ auto main(int argc, char* const* argv) -> int
     }
 
     const auto res =
-        select_day(day_str).transform([](auto app) -> void { app.visit([](auto& day) -> void { day.run(); }); });
+        select_day2(day_str).transform([](auto app) -> void { app.visit([](auto& day) -> void { day.run(); }); });
     if (not res)
     {
         std::println("error occurred: {}", res.error());
